@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Christmas bingo cards generator: unique printable 5x5 cards, no sign-up</title>
+<meta name="description" content="Free Christmas bingo generator for December 2026: choose how many unique 5x5 bingo cards you need (24 Christmas words plus a FREE center per card), preview them live, print or export CSV. Runs in your browser: no account, no email, nothing is sent anywhere. For the query \"christmas bingo cards printable free generator\"." />
+<link rel="canonical" href="https://ricco020.github.io/christmas-bingo-generator/" />
+<style>
+  :root { color-scheme: light dark; }
+  body { font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; max-width: 900px; margin: 2rem auto; padding: 0 1.2rem; color: #222; background: #fafafa; }
+  @media (prefers-color-scheme: dark) { body { background: #1a1a1a; color: #ddd; } a { color: #6cf; } }
+  h1 { font-size: 1.7rem; margin-bottom: 0.3rem; }
+  h2 { font-size: 1.25rem; margin-top: 2.2rem; border-bottom: 1px solid #999; padding-bottom: 0.3rem; }
+  .subtitle { color: #666; font-size: 1rem; margin-bottom: 1.2rem; }
+  .cta { display: inline-block; background: #1a73e8; color: #fff; padding: 0.7rem 1.4rem; border-radius: 6px; text-decoration: none; font-weight: 600; margin: 0.4rem 0; }
+  .cta:hover { background: #1558b0; }
+  .secondary { display: inline-block; padding: 0.6rem 1.1rem; border-radius: 6px; text-decoration: none; border: 1px solid #999; margin: 0.3rem 0.4rem 0.3rem 0; background: transparent; color: inherit; cursor: pointer; font: inherit; }
+  textarea { width: 100%; box-sizing: border-box; font: 14px/1.5 ui-monospace, monospace; padding: 0.5rem; border: 1px solid #999; border-radius: 6px; background: inherit; color: inherit; }
+  input[type=number] { width: 7rem; padding: 0.35rem; border: 1px solid #999; border-radius: 6px; background: inherit; color: inherit; font: inherit; }
+  label { font-weight: 600; display: block; margin: 1rem 0 0.3rem; }
+  .cards { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1rem; }
+  table.card { border-collapse: collapse; font-size: 0.8rem; width: 220px; }
+  table.card caption { font-weight: 700; padding: 0.3rem; }
+  table.card th, table.card td { border: 1px solid #999; padding: 0.35rem; text-align: center; width: 20%; height: 2.6rem; }
+  table.card th { background: #eee; }
+  table.card td.free { background: #ffe9a8; font-weight: 700; }
+  @media (prefers-color-scheme: dark) { table.card th { background: #333; } table.card td.free { background: #5a4a12; } }
+  .note { font-size: 0.9rem; color: #666; }
+  .err { color: #b3261e; font-weight: 600; }
+  .ok { color: #1a7f37; font-weight: 600; }
+  footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid #999; font-size: 0.9rem; color: #666; }
+  @media print { .noprint { display: none; } body { background: #fff; color: #000; } .cards { gap: 0.5rem; } table.card { page-break-inside: avoid; } }
+</style>
+</head>
+<body>
+
+<h1>Christmas bingo cards generator: unique printable cards, no sign-up</h1>
+<p class="subtitle">A free Christmas bingo generator for December 2026. Choose the number of cards, keep the built-in 61 Christmas words or paste your own (comma, semicolon or newline separated, 24 minimum), and get unique 5x5 cards with a FREE center, ready to print. Everything runs in your browser: no account, no email, nothing is sent anywhere.</p>
+
+<p class="noprint"><a class="cta" href="https://tidysheets.shop/p/christmas-holiday-planner">Christmas holiday planner (PDF, 5 pages, $5)</a>
+<span class="note">The generator only makes the bingo cards. The planner adds the gift list with a budget per person, the cards, the menu and the Advent countdown, so the whole holiday is covered.</span></p>
+
+<div class="noprint">
+<label for="count">Number of unique cards (1-100)</label>
+<input type="number" id="count" value="6" min="1" max="100" step="1" />
+
+<label for="seed">Draw seed (same seed = same cards, change it for a new set)</label>
+<input type="number" id="seed" value="20261207" min="1" step="1" />
+
+<label for="words">Words (leave empty for the built-in Christmas list; 24 minimum, one per line or separated by comma/semicolon)</label>
+<textarea id="words" rows="4" placeholder="Tree, Santa, Snowman, ..."></textarea>
+
+<p style="margin-top:1.2rem">
+<button class="cta" id="genBtn">Generate cards</button>
+<span id="msg"></span>
+</p>
+</div>
+
+<h2 class="noprint">Cards</h2>
+<div class="cards" id="cards"></div>
+<p class="noprint">
+<button class="secondary" id="copyBtn">Copy as text</button>
+<button class="secondary" id="csvBtn">Download CSV</button>
+<button class="secondary" id="printBtn">Print cards</button>
+</p>
+
+<h2>How it works</h2>
+<p>Each card is a 5x5 grid: the center cell is FREE, the other 24 cells are 24 different words drawn without repetition from your word list (61 Christmas words built in). Every card in a set is different: the draw is a seeded shuffle, so the same seed always gives the same set, and changing the seed gives a new set. Print the page and cut the cards, or play on screen. You need one caller sheet with the full word list, which the CSV export includes per card.</p>
+<p class="note">Your word list is kept in this browser's local storage only. With 61 words there are far more than 24! possible cards, so repeats between sets are practically impossible.</p>
+
+<footer>
+Free tool by <a href="https://ricco020.github.io/">ricco020.github.io</a> (source on <a href="https://github.com/ricco020/christmas-bingo-generator">GitHub</a>). No account, no tracking, no data leaves your browser. The planner link above is our own product sold on tidysheets.shop.
+</footer>
+
+<script src="core.js"></script>
+<script>
+(function () {
+  var countEl = document.getElementById('count');
+  var seedEl = document.getElementById('seed');
+  var wordsEl = document.getElementById('words');
+  var msgEl = document.getElementById('msg');
+  var cardsEl = document.getElementById('cards');
+
+  try {
+    countEl.value = localStorage.getItem('cbg_count') || countEl.value;
+    seedEl.value = localStorage.getItem('cbg_seed') || seedEl.value;
+    wordsEl.value = localStorage.getItem('cbg_words') || '';
+  } catch (e) {}
+  function save() {
+    try {
+      localStorage.setItem('cbg_count', countEl.value);
+      localStorage.setItem('cbg_seed', seedEl.value);
+      localStorage.setItem('cbg_words', wordsEl.value);
+    } catch (e) {}
+  }
+  [countEl, seedEl, wordsEl].forEach(function (el) { el.addEventListener('input', save); });
+
+  var last = null;
+
+  function esc(s) { return String(s).replace(/[&<>\"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '\"': '&quot;' }[c]; }); }
+
+  function render(cards) {
+    var html = '';
+    cards.forEach(function (card, ci) {
+      html += '<table class="card"><caption>Card ' + (ci + 1) + '</caption><tr><th>B</th><th>I</th><th>N</th><th>G</th><th>O</th></tr>';
+      for (var r = 0; r < 5; r++) {
+        html += '<tr>';
+        for (var c2 = 0; c2 < 5; c2++) {
+          var v = card[r * 5 + c2];
+          html += (v === 'FREE') ? '<td class="free">FREE</td>' : '<td>' + esc(v) + '</td>';
+        }
+        html += '</tr>';
+      }
+      html += '</table>';
+    });
+    cardsEl.innerHTML = html;
+  }
+
+  function gen() {
+    var words = wordsEl.value.trim() ? parseWords(wordsEl.value) : null;
+    var cards;
+    try {
+      cards = makeCards(Number(countEl.value), Number(seedEl.value), words);
+    } catch (e) {
+      msgEl.innerHTML = '<span class="err">' + esc(e.message) + '</span>';
+      return;
+    }
+    last = cards;
+    render(cards);
+    msgEl.innerHTML = '<span class="ok">' + cards.length + ' unique card(s) generated.</span>';
+  }
+
+  document.getElementById('genBtn').addEventListener('click', gen);
+  document.getElementById('copyBtn').addEventListener('click', function () {
+    if (!last) return;
+    var txt = last.map(function (card, i) { return 'Card ' + (i + 1) + '\n' + card.join(' | '); }).join('\n\n');
+    if (navigator.clipboard) navigator.clipboard.writeText(txt);
+  });
+  document.getElementById('csvBtn').addEventListener('click', function () {
+    if (!last) return;
+    var blob = new Blob([cardsToCsv(last)], { type: 'text/csv' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'christmas-bingo-cards.csv';
+    a.click();
+    URL.revokeObjectURL(a.href);
+  });
+  document.getElementById('printBtn').addEventListener('click', function () { window.print(); });
+  gen();
+})();
+</script>
+</body>
+</html>
